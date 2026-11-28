@@ -23,7 +23,6 @@ class Project(models.Model):
     class Tier(models.TextChoices):
         FEATURED = "featured", "Featured"
         STANDARD = "standard", "Standard"
-        LEARNING = "learning", "Learning build"
 
     title = models.CharField(max_length=160)
     slug = models.SlugField(unique=True, max_length=120)

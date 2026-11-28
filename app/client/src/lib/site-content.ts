@@ -24,7 +24,7 @@ export type Project = {
   stack: string;
   summary: string;
   impact: string;
-  tier: "featured" | "standard" | "learning";
+  tier: "featured" | "standard";
   details: string;
   highlights: string[];
   repo_url: string;

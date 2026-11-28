@@ -1052,11 +1052,6 @@
   font-weight: 600;
 }
 
-.project-group-note {
-  font-size: 13px;
-  color: var(--muted-foreground);
-}
-
 .project-stats {
   display: flex;
   flex-wrap: wrap;
@@ -1280,10 +1275,6 @@
     padding: 22px;
   }
 
-  .project-group-head {
-    flex-direction: column;
-    gap: 4px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

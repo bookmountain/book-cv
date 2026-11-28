@@ -61,7 +61,7 @@ export default async function HomePage() {
   const tierFeatured = content.projects.filter((project) => project.tier === "featured");
   const featuredProjects = (
     tierFeatured.length > 0 ? tierFeatured : content.projects.filter((project) => project.is_featured)
-  ).slice(0, 3);
+  ).slice(0, 4);
   const posts = content.writings.slice(0, 3);
   const capabilityRows = getDisplayCapabilities(content);
   const experienceYears = getExperienceYears(content.experiences.map((experience) => experience.period));
@@ -199,10 +199,9 @@ export default async function HomePage() {
           <div className="section-label">{sectionNumbers.work} / Selected Work</div>
           <h2 className="section-title">Things I&apos;ve built and shipped.</h2>
           <p className="section-sub">
-            A Microsoft product used by Azure AI customers, a live shop with paying customers, and a hackathon app built
-            in 33 hours.
+            AI agents, an AI website generator, and three years on Microsoft&apos;s Azure AI front end.
           </p>
-          <div className="project-grid">
+          <div className={`project-grid${featuredProjects.length % 2 === 0 ? " is-two-column" : ""}`}>
             {featuredProjects.map((project, index) => (
               <ProjectCard delay={index * 100} key={project.slug} project={project} />
             ))}

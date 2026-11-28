@@ -5,12 +5,11 @@ import { getProjects, type Project } from "@/lib/site-content";
 
 export const dynamic = "force-dynamic";
 
-function ProjectGroup({ children, note, title }: { children: ReactNode; note?: string; title: string }) {
+function ProjectGroup({ children, title }: { children: ReactNode; title: string }) {
   return (
     <div className="project-group">
       <div className="project-group-head">
         <h2 className="project-group-title">{title}</h2>
-        {note ? <span className="project-group-note">{note}</span> : null}
       </div>
       {children}
     </div>
@@ -30,8 +29,7 @@ function ProjectGrid({ projects }: { projects: Project[] }) {
 export default async function ProjectsPage() {
   const projects = await getProjects();
   const featured = projects.filter((project) => project.tier === "featured");
-  const learning = projects.filter((project) => project.tier === "learning");
-  const other = projects.filter((project) => project.tier !== "featured" && project.tier !== "learning");
+  const other = projects.filter((project) => project.tier !== "featured");
   const liveCount = projects.filter((project) => project.live_url).length;
   const repoCount = projects.filter((project) => project.repo_url).length;
 
@@ -42,9 +40,8 @@ export default async function ProjectsPage() {
           <div className="section-label">Projects</div>
           <h1 className="section-title">Things I&apos;ve built and shipped.</h1>
           <p className="section-sub">
-            Three years on Microsoft&apos;s Azure AI front end, a live online shop with paying customers, and a
-            hackathon app built in 33 hours. Below those are the side projects and course builds I use to learn new
-            stacks.
+            AI agents and an AI website generator, three years on Microsoft&apos;s Azure AI front end, and full-stack
+            products running live, from an online shop to a hackathon app built in 33 hours.
           </p>
           <div className="project-stats">
             <span>
@@ -59,7 +56,7 @@ export default async function ProjectsPage() {
           </div>
 
           {featured.length > 0 ? (
-            <ProjectGroup title="Featured">
+            <ProjectGroup title="Pinned">
               <div className="project-featured-list">
                 {featured.map((project, index) => (
                   <FeaturedProjectCard key={project.slug} project={project} reversed={index % 2 === 1} />
@@ -74,11 +71,6 @@ export default async function ProjectsPage() {
             </ProjectGroup>
           ) : null}
 
-          {learning.length > 0 ? (
-            <ProjectGroup note="Built while following a course to learn a new stack." title="Learning builds">
-              <ProjectGrid projects={learning} />
-            </ProjectGroup>
-          ) : null}
         </div>
       </section>
     </div>
