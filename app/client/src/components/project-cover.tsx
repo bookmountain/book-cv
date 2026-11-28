@@ -7,6 +7,7 @@ type ProjectCoverProps = {
   className?: string;
   caption?: string | null;
   eyebrow?: string;
+  overlay?: boolean;
 };
 
 const palettes = [
@@ -38,6 +39,7 @@ export function ProjectCover({
   className,
   caption = title,
   eyebrow = "Project preview",
+  overlay = true,
 }: ProjectCoverProps) {
   const palette = palettes[hashValue(title) % palettes.length];
 
@@ -70,7 +72,7 @@ export function ProjectCover({
         </>
       )}
 
-      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-white/5" />
+      {overlay ? <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-white/5" /> : null}
 
       {caption ? (
         <div className="absolute bottom-5 left-5 max-w-[72%]">

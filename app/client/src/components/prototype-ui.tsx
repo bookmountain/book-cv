@@ -289,79 +289,112 @@ export function MsLogo({ size = 20 }: { size?: number }) {
   );
 }
 
-export function ProjectCard({ delay = 0, project }: { delay?: number; project: Project }) {
-  const detailHref = `/projects/${project.slug}`;
+const PROJECT_CARD_TAG_LIMIT = 4;
+
+function ProjectMedia({ project }: { project: Project }) {
   const coverShot = project.screenshots.find((shot) => shot.image_src);
 
   return (
-    <Reveal delay={delay}>
-      <article className="card prototype-project-card" style={{ cursor: "default", position: "relative" }}>
-        {project.is_featured ? (
-          <div
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              right: 0,
-              height: 2,
-              background: "linear-gradient(90deg, var(--accent), transparent)",
-              zIndex: 2,
-            }}
-          />
-        ) : null}
+    <div className="project-card-media">
+      {coverShot ? (
+        <ProjectCover
+          alt={coverShot.alt_text || project.title}
+          caption={null}
+          className="h-full rounded-none border-0"
+          imageSrc={coverShot.image_src}
+          overlay={false}
+          title={coverShot.title || project.title}
+        />
+      ) : (
+        <ProjectVisual project={project} />
+      )}
+    </div>
+  );
+}
 
-        <Link className="prototype-project-cover-link" href={detailHref} style={{ overflow: "hidden" }}>
-          {coverShot ? (
-            <ProjectCover
-              alt={coverShot.alt_text || project.title}
-              caption={null}
-              className="h-[148px] rounded-none border-0"
-              imageSrc={coverShot.image_src}
-              title={coverShot.title || project.title}
-            />
-          ) : (
-            <ProjectVisual project={project} />
-          )}
+function ProjectStackTags({ stack }: { stack: string }) {
+  const items = stack
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  const hidden = items.length - PROJECT_CARD_TAG_LIMIT;
+
+  return (
+    <div className="project-card-tags">
+      {items.slice(0, PROJECT_CARD_TAG_LIMIT).map((item) => (
+        <span className="tag" key={item}>
+          {item}
+        </span>
+      ))}
+      {hidden > 0 ? <span className="tag project-card-tag-more">+{hidden}</span> : null}
+    </div>
+  );
+}
+
+function ProjectLinks({ project }: { project: Project }) {
+  return (
+    <div className="project-card-links">
+      <span className="project-card-cta">View project →</span>
+      {project.live_url ? (
+        <a className="project-card-external" href={project.live_url} rel="noreferrer" target="_blank">
+          Live ↗
+        </a>
+      ) : null}
+      {project.repo_url ? (
+        <a className="project-card-external" href={project.repo_url} rel="noreferrer" target="_blank">
+          Repo ↗
+        </a>
+      ) : null}
+    </div>
+  );
+}
+
+// The title link stretches over the whole card, so the card is one click target
+// while the Live and Repo links sit above it and stay clickable on their own.
+function ProjectCardBody({ project, headingLevel }: { project: Project; headingLevel: "h2" | "h3" }) {
+  const Heading = headingLevel;
+
+  return (
+    <div className="project-card-body">
+      <span className="tag green">{project.eyebrow}</span>
+      <Heading className="project-card-title">
+        <Link className="project-card-stretched-link" href={`/projects/${project.slug}`}>
+          {project.title}
         </Link>
+      </Heading>
+      {project.impact ? <p className="project-card-impact">{project.impact}</p> : null}
+      <p className="project-card-summary">{project.summary}</p>
+      <ProjectStackTags stack={project.stack} />
+      <ProjectLinks project={project} />
+    </div>
+  );
+}
 
-        <div style={{ padding: "22px 24px" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10 }}>
-            <span className="tag green">{project.eyebrow}</span>
-            <span style={{ fontSize: 11, color: "var(--muted-foreground)", fontFamily: "var(--font-mono-stack)" }}>case file</span>
-          </div>
-          <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 9, lineHeight: 1.35 }}>
-            <Link className="prototype-project-title-link" href={detailHref}>
-              {project.title}
-            </Link>
-          </h3>
-          <p style={{ fontSize: 13, color: "var(--muted-foreground)", lineHeight: 1.65, marginBottom: 16 }}>{project.summary}</p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-            {project.stack
-              .split(",")
-              .map((item) => item.trim())
-              .filter(Boolean)
-              .map((item) => (
-                <span className="tag" key={item}>
-                  {item}
-                </span>
-              ))}
-          </div>
-          <div className="prototype-project-actions">
-            <Link className="btn btn-primary" href={detailHref}>
-              Project details
-            </Link>
-            {project.live_url ? (
-              <a className="btn btn-ghost" href={project.live_url} rel="noreferrer" target="_blank">
-                Live demo ↗
-              </a>
-            ) : null}
-            {project.repo_url ? (
-              <a className="btn btn-ghost" href={project.repo_url} rel="noreferrer" target="_blank">
-                Repo ↗
-              </a>
-            ) : null}
-          </div>
-        </div>
+export function FeaturedProjectCard({
+  delay = 0,
+  project,
+  reversed = false,
+}: {
+  delay?: number;
+  project: Project;
+  reversed?: boolean;
+}) {
+  return (
+    <Reveal delay={delay}>
+      <article className={`card project-card project-card-featured${reversed ? " is-reversed" : ""}`}>
+        <ProjectMedia project={project} />
+        <ProjectCardBody headingLevel="h2" project={project} />
+      </article>
+    </Reveal>
+  );
+}
+
+export function ProjectCard({ delay = 0, project }: { delay?: number; project: Project }) {
+  return (
+    <Reveal delay={delay}>
+      <article className="card project-card">
+        <ProjectMedia project={project} />
+        <ProjectCardBody headingLevel="h3" project={project} />
       </article>
     </Reveal>
   );

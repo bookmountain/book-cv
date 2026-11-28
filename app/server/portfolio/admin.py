@@ -50,8 +50,8 @@ class SiteProfileAdmin(MarkdownEditorMixin, admin.ModelAdmin):
 
 @admin.register(Project)
 class ProjectAdmin(MarkdownEditorMixin, admin.ModelAdmin):
-    list_display = ("title", "eyebrow", "is_featured", "sort_order", "updated_at")
-    list_filter = ("is_featured", "eyebrow")
+    list_display = ("title", "eyebrow", "tier", "is_featured", "sort_order", "updated_at")
+    list_filter = ("tier", "is_featured", "eyebrow")
     prepopulated_fields = {"slug": ("title",)}
     search_fields = ("title", "summary", "details", "stack")
     ordering = ("sort_order",)

@@ -48,6 +48,8 @@ class ProjectSerializer(serializers.ModelSerializer):
             "eyebrow",
             "stack",
             "summary",
+            "impact",
+            "tier",
             "details",
             "highlights",
             "repo_url",

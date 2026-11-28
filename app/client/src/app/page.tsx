@@ -58,7 +58,10 @@ function getReferenceSummary(relationship: string, organization: string) {
 
 export default async function HomePage() {
   const content = await getPortfolioContent();
-  const featuredProjects = content.projects.filter((project) => project.is_featured).slice(0, 3);
+  const tierFeatured = content.projects.filter((project) => project.tier === "featured");
+  const featuredProjects = (
+    tierFeatured.length > 0 ? tierFeatured : content.projects.filter((project) => project.is_featured)
+  ).slice(0, 3);
   const posts = content.writings.slice(0, 3);
   const capabilityRows = getDisplayCapabilities(content);
   const experienceYears = getExperienceYears(content.experiences.map((experience) => experience.period));
@@ -194,16 +197,19 @@ export default async function HomePage() {
       <section className="section">
         <div className="container">
           <div className="section-label">{sectionNumbers.work} / Selected Work</div>
-          <h2 className="section-title">Systems and interfaces built to last.</h2>
-          <p className="section-sub">Delivery-focused projects spanning product UI, architecture, and developer tooling.</p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
+          <h2 className="section-title">Things I&apos;ve built and shipped.</h2>
+          <p className="section-sub">
+            A Microsoft product used by Azure AI customers, a live shop with paying customers, and a hackathon app built
+            in 33 hours.
+          </p>
+          <div className="project-grid">
             {featuredProjects.map((project, index) => (
               <ProjectCard delay={index * 100} key={project.slug} project={project} />
             ))}
           </div>
           <div style={{ marginTop: 28 }}>
             <Link className="btn btn-ghost" href="/projects">
-              All projects →
+              All {content.projects.length} projects →
             </Link>
           </div>
         </div>

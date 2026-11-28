@@ -20,11 +20,18 @@ class SiteProfile(models.Model):
 
 
 class Project(models.Model):
+    class Tier(models.TextChoices):
+        FEATURED = "featured", "Featured"
+        STANDARD = "standard", "Standard"
+        LEARNING = "learning", "Learning build"
+
     title = models.CharField(max_length=160)
     slug = models.SlugField(unique=True, max_length=120)
     eyebrow = models.CharField(max_length=80, blank=True)
     stack = models.CharField(max_length=240, blank=True)
     summary = models.TextField()
+    impact = models.CharField(max_length=160, blank=True, help_text="One short result line shown on the project card.")
+    tier = models.CharField(max_length=20, choices=Tier.choices, default=Tier.STANDARD)
     details = models.TextField(blank=True)
     highlights = models.JSONField(default=list, blank=True)
     repo_url = models.URLField(blank=True)

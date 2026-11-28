@@ -23,6 +23,8 @@ export type Project = {
   eyebrow: string;
   stack: string;
   summary: string;
+  impact: string;
+  tier: "featured" | "standard" | "learning";
   details: string;
   highlights: string[];
   repo_url: string;
