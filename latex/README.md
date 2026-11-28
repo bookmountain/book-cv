@@ -1,6 +1,6 @@
 # LaTeX Resume
 
-This directory contains the active LaTeX source for Book Sam's resume.
+This directory contains the active LaTeX source for Book Chang's resume.
 
 ## Structure
 

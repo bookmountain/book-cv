@@ -1,6 +1,6 @@
 # book-cv
 
-Monorepo for Book Sam's CV and personal website.
+Monorepo for Book Chang's CV and personal website.
 
 ## Structure
 
@@ -29,7 +29,7 @@ To regenerate the public download used by the site:
 bash scripts/build-resume-pdf.sh
 ```
 
-This copies the latest LaTeX build to `app/client/public/book-sam-resume.pdf`.
+This copies the latest LaTeX build to `app/client/public/book-chang-resume.pdf`.
 
 ## Website
 

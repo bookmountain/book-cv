@@ -39,7 +39,7 @@ export function TopNav({ resumeUrl }: TopNavProps) {
     <nav className={`prototype-nav${scrolled ? " is-scrolled" : ""}`}>
       <div className="prototype-nav-inner">
         <Link className="prototype-brand" href="/">
-          book<span style={{ color: "var(--accent)" }}>.</span>sam
+          book<span style={{ color: "var(--accent)" }}>.</span>chang
         </Link>
 
         <div className="prototype-nav-links">

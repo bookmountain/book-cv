@@ -20,11 +20,11 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const project = await getProjectBySlug(slug);
 
   if (!project) {
-    return { title: "Project | Book Sam" };
+    return { title: "Project | Book Chang" };
   }
 
   return {
-    title: `${project.title} | Book Sam`,
+    title: `${project.title} | Book Chang`,
     description: project.summary,
   };
 }

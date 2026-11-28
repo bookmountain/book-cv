@@ -22,7 +22,7 @@ class Command(BaseCommand):
         SiteProfile.objects.update_or_create(
             id=1,
             defaults={
-                "full_name": "Book Sam",
+                "full_name": "Book Chang",
                 "title": "Software engineer building AI products, delivery systems, and readable web experiences.",
                 "summary": (
                     "I work across product UI, backend systems, and AI-enabled delivery. My background spans "
@@ -32,13 +32,13 @@ class Command(BaseCommand):
                 "location": "Adelaide, Australia",
                 "email": "book.in.au@outlook.com",
                 "github_url": "https://github.com/bookmountain",
-                "linkedin_url": "https://linkedin.com/in/book-sam-603004169",
+                "linkedin_url": "https://linkedin.com/in/book-chang-603004169",
             },
         )
 
         seed_projects = [
             {
-                "title": "Book Sam Portfolio",
+                "title": "Book Chang Portfolio",
                 "slug": "book-sam-portfolio",
                 "eyebrow": "Live Product",
                 "stack": "Next.js 16, Django 6, PostgreSQL, Docker",
@@ -168,7 +168,7 @@ class Command(BaseCommand):
                         "A routed information architecture with separate spaces for projects, blog posts, books, "
                         "and references."
                     ),
-                    "alt_text": "Book Sam portfolio page structure preview",
+                    "alt_text": "Book Chang portfolio page structure preview",
                 },
                 {
                     "title": "Project editing workflow",

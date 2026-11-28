@@ -20,11 +20,11 @@ export async function generateMetadata({ params }: WritingPageProps): Promise<Me
   const entry = await getWritingBySlug(slug);
 
   if (!entry) {
-    return { title: "Post | Book Sam" };
+    return { title: "Post | Book Chang" };
   }
 
   return {
-    title: `${entry.title} | Book Sam`,
+    title: `${entry.title} | Book Chang`,
     description: entry.summary,
   };
 }
