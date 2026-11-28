@@ -33,7 +33,7 @@ class TestPortfolioApi(TestCase):
         self.assertEqual(len(payload["education"]), len(load_resume_education_entries()))
         self.assertEqual(len(payload["capabilities"]), 7)
         self.assertGreaterEqual(len(payload["writings"]), 4)
-        self.assertEqual(len(payload["books"]), 5)
+        self.assertEqual(len(payload["books"]), 7)
         self.assertEqual(len(payload["references"]), 2)
         self.assertIn("screenshots", payload["projects"][0])
         self.assertIn("cover_src", payload["writings"][0])
